@@ -16,29 +16,30 @@
   - Documentar la comunicación entre capas y agregar docstrings/comentarios
   que describan cada sentencia SQL crítica.
 
-  ## modelo/database.py
-    - **Helpers centralizados**: funciones como `execute_non_query` y `fetch_all`
-  encapsulan las llamadas a `sqlite3` para que el resto del modelo sólo exprese
-  la intención (INSERT, SELECT, etc.) sin duplicar código de conexión ni gestión
-  de transacciones.
+  ## modelo/
 
-  - **Context manager (`@contextmanager`)**: se usa para abrir la conexión a
-  SQLite dentro de un bloque `with`, garantizando que se ejecute `commit()`
-  cuando no hay errores y `rollback()` si ocurre alguna excepción antes de
-  cerrar. Así, el control de la transacción queda encapsulado y el resto del
-  modelo no necesita repetir este patrón.
-  - **`yield conn`**: cede temporalmente la conexión al repositorio para que
-  ejecute la sentencia SQL. Al regresar al context manager, se decide si se
-  confirma o revierte la transacción según el resultado, manteniendo el flujo
-  de control claro.
-  - **Parámetro `db_path`**: permite inyectar una ruta alternativa a la base
-  de datos (por ejemplo, una base de pruebas en memoria) sin modificar la
-  implementación interna del helper, favoreciendo el principio de inversión de
-  dependencias.
-  - **`DatabaseError`**: clase propia que envuelve cualquier `sqlite3.Error`
-  para que controladores y vistas dependan de una excepción del dominio en vez
-  de la librería subyacente, facilitando pruebas y manejo uniforme de errores.
-  - **`raise DatabaseError(...) from exc`**: re-lanza la excepción original
-  preservando la traza (`from exc`) pero traducida a `DatabaseError`, lo que
-  simplifica los mensajes hacia la capa de presentación y mantiene la
-  información técnica disponible para depuración cuando sea necesario.
+  - **database.py**: helpers de conexión basados en `@contextmanager` que
+  garantizan `commit()`/`rollback()` automáticos. El `yield conn` cede la
+  conexión al repositorio y al volver decide si confirmar o revertir; el
+  parámetro `db_path` habilita rutas alternativas (p.ej. pruebas) y
+  `DatabaseError` reenvuelve `sqlite3.Error` para aislar dependencias. Las
+  funciones `execute_non_query`, `fetch_all`, `fetch_one` e `initialize_db`
+  encapsulan la interacción con SQLite.
+  - **student.py**: declara el objeto de dominio `Student` como `dataclass`
+  tipada (`id`, `nombre`, `correo`, `nota`), evitando manejar tuplas crudas y
+  dejando clara la estructura que el controlador y la vista reciben.
+  - **student_repository.py**: concentra las sentencias SQL documentadas
+  (INSERT, SELECT, ORDER BY, UPDATE, DELETE, LIKE). Cada operación crea
+  instancias `Student`, mantiene responsabilidad única en el acceso a datos y
+  facilita cumplir DIP al exponer una API estable al controlador.
+  - **importers.py**: `load_csv_to_db` limpia valores vacíos, convierte la nota
+  a `float` y delega cada fila al repositorio, devolviendo la cantidad de
+  estudiantes insertados. Sirve como punto de extensión para otros formatos de
+  importación sin mezclar lógica de persistencia con lectura de archivos.
+
+  ## utils/
+
+  - **createCSV.py**: genera un CSV de ejemplo con tres estudiantes y
+  encabezados estándar. Se usa junto con `modelo/importers.py`: primero se
+  ejecuta `genCSV()` para crear el archivo y luego se invoca `load_csv_to_db`
+  desde el menú/controlador, manteniendo el flujo dentro de la arquitectura MVC.
