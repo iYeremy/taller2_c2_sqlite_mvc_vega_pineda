@@ -37,6 +37,16 @@
   estudiantes insertados. Sirve como punto de extensión para otros formatos de
   importación sin mezclar lógica de persistencia con lectura de archivos.
 
+  ## controlador/
+
+  - **student_controller.py**: `StudentController` recibe el repositorio por
+  inyección de dependencias (DIP) y expone métodos para cada acción del menú:
+  agregar estudiantes, listar (con y sin orden), actualizar notas, eliminar por
+  umbral, buscar por nombre e importar desde CSV. Cada operación valida entradas
+  (nombre, correo, nota), captura `DatabaseError` y devuelve respuestas
+  estructuradas (`ok`, `message`, `data`) para que la vista decida cómo informar
+  al usuario sin conocer detalles de la persistencia.
+
   ## utils/
 
   - **createCSV.py**: genera un CSV de ejemplo con tres estudiantes y
