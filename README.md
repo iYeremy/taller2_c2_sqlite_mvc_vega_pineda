@@ -47,6 +47,14 @@
   estructuradas (`ok`, `message`, `data`) para que la vista decida cómo informar
   al usuario sin conocer detalles de la persistencia.
 
+  ## vista/
+
+  - **console_view.py**: implementa el menú interactivo por consola. Muestra las
+  opciones (agregar, listar, actualizar, eliminar, buscar, importar CSV,
+  ordenar) y delega en `StudentController`. Sólo se encarga de capturar entradas,
+  validar formato básico (p.ej. números) y presentar los mensajes/resultados que
+  entrega el controlador, manteniéndose independiente del modelo.
+
   ## utils/
 
   - **createCSV.py**: genera un CSV de ejemplo con tres estudiantes y
