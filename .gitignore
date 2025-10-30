@@ -1,23 +1,23 @@
   # Bytecode y cachés de Python
-  __pycache__/
-  *.py[cod]
-  *$py.class
+__pycache__/
+.py[cod]
+*$py.class
 
   # Entornos virtuales
-  .env/
-  .venv/
-  env/
-  venv/
+.env/
+.venv/
+env/
+venv/
 
   # Configuración del editor/IDE
-  .vscode/
-  .idea/
+.vscode/
+.idea/
 
   # Archivos temporales
-  *.log
-  *.tmp
+*.log
+*.tmp
 
   # Bases de datos locales
-  *.db
-  *.csv
-  DB/
+*.db
+*.csv
+DB/
