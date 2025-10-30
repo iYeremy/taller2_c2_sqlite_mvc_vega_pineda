@@ -17,6 +17,10 @@
   que describan cada sentencia SQL crítica.
 
   ## modelo/database.py
+    - **Helpers centralizados**: funciones como `execute_non_query` y `fetch_all`
+  encapsulan las llamadas a `sqlite3` para que el resto del modelo sólo exprese
+  la intención (INSERT, SELECT, etc.) sin duplicar código de conexión ni gestión
+  de transacciones.
 
   - **Context manager (`@contextmanager`)**: se usa para abrir la conexión a
   SQLite dentro de un bloque `with`, garantizando que se ejecute `commit()`
