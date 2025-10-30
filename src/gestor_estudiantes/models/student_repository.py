@@ -66,6 +66,7 @@ def update_grade(nombre: str, new_note: float) -> int:
         SET nota = ?
         WHERE nombre = ?
     """
+    return execute_non_query(statement, (new_note, nombre))
 
 # DELETE (elimina por umbral)
 def delete_below_grade(umbral: float) -> int:
