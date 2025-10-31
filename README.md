@@ -4,7 +4,19 @@ Gestor de Estudiantes MVC
 
 Proyecto académico que reestructura la guía 11 en una arquitectura **MVC** alineada con los principios **SOLID** y con operaciones SQL ampliadas.
 
-Objetivos cumplidos
+Respondiendo preguntas del Taller
+-------------------
+1. **Que ventajas encontraste al aplicar el patron MVC en tu proyecto?**
+-Separar Logicas y aumentar la claridad
+2. **Que dificultades surgieron al separar las responsabilidades entre MVC?**
+-Se me dificulto mucho la arquitectura tanto de vieew como de controller, el controller no fue tan dificil pero si me tomo bastante tiempo pensar como funcionaria 
+este puente entre view y controller
+3. **Que aprediste sobre la ejecucion de sentencias SQL y su relacion con la estructura del codigo?**
+-Aprendimos la importancia de un DB, y sobretodo lo util que son las sentencias de SQL ya que podemos tanto definir, modificar, leer y es muy util para gestionar datos, tambien se pueden importar datos de un archivo con una estrutura de dato, como un .csv! y sirve bastante para tener un gestionamiento de multiples  tuplas
+4. **Que mejorarias si tuvieras que ampliar el sistema?**
+-Separaria la logica entre la base de datos y la logica interna de el negocio
+
+Objetivos cumplidos 
 -------------------
 - MVC completo bajo la carpeta `gestor_estudiantes_mvc/` (`modelo/`, `controlador/`, `vista/`).
 - Persistencia en SQLite con CRUD extendido: `INSERT`, `SELECT`, `UPDATE`, `DELETE`, `ORDER BY`, `LIKE`.
